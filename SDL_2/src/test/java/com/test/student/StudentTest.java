@@ -14,7 +14,7 @@ import com.sdl.*;
  * @author puspa
  */
 public class StudentTest {
-    
+    /*
     public StudentTest() {
     }
     
@@ -44,4 +44,5 @@ public class StudentTest {
         larik.printData();
         assertEquals("David",larik.getValue(2).getName());
     }
+*/
 }

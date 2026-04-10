@@ -54,7 +54,7 @@ public class MyItemLarik {
      * @param indeks
      */
     public void append(MyItem item, int indeks){
-        
+        this.data[indeks] = item;
     }
     
     /**
@@ -62,7 +62,7 @@ public class MyItemLarik {
      * @return 
      */
     public int getDataSize(){
-        return 0;
+        return data.length;
     }
     
     /**
@@ -71,6 +71,11 @@ public class MyItemLarik {
      * @return 
      */
     public int itemSearch(String item){
+        for (int i = 0; i < data.length; i++) {
+            if (data[i] != null && data[i].getItem().equals(item)) {
+                return i;
+            }
+        }
         return -1;
     }
     
@@ -81,7 +86,18 @@ public class MyItemLarik {
      * @param type 
      */
     public void itemSort(int type){
-        
+        for (int i = 0; i < data.length - 1; i++) {
+            for (int j = 0; j < data.length - i - 1; j++) {
+                
+                if ( type == 0) {
+                    if (data[j].getItem().compareTo(data[j+1].getItem()) > 0)
+                    getChangeData(data, j , j+1);
+                }else if (type == 1) {
+                    if (data[j].getNumbers() > data[j+1].getNumbers())
+                    getChangeData(data, j , j+1);
+                }
+            }   
+          }
     }
     
     /**
@@ -89,6 +105,38 @@ public class MyItemLarik {
      * @return 
      */
     public MyItemLarik getItemSum(){
-        return null;
+        MyItemLarik testSum = new MyItemLarik(data.length);
+        int idx = 0;
+        for (int i = 0; i < data.length; i++) {
+            String nama = data[i].getItem();
+            int num = data[i].getNumbers();
+            
+            boolean ketemu = false;
+            for (int j = 0; j < idx; j++) {
+                if (testSum.getData()[j].getItem().equals(nama)) {
+                    testSum.getData()[j].setNumbers(testSum.getData()[j].getNumbers() + num);
+                    ketemu = true;
+                    break;
+                }
+            }
+            if (!ketemu) {
+                testSum.getData()[idx] = new MyItem(nama, num);
+                idx++;
+            }
+        
+        }
+        MyItemLarik arrBaru = new MyItemLarik(idx);
+        for (int i = 0; i < idx; i++) {
+            arrBaru.getData()[i] = testSum.getData()[i];
+        }
+
+        return arrBaru;
+    }
+    
+    public void getChangeData(MyItem[] data, int indeks_a, int indeks_b){
+        MyItem temp = data[indeks_a];
+        data[indeks_a] = data[indeks_b];
+        data[indeks_b] = temp;
+
     }
 }
