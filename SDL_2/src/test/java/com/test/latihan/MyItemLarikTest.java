@@ -3,28 +3,29 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.test.latihan;
+package com.test.latihan;//nama pckage
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
-import com.sdl.latihan.*;
+
+import org.junit.jupiter.api.BeforeEach;//mengimpor annotation @BeforeEach dari JUnit5
+import org.junit.jupiter.api.Test;//Mengimpor annotation @Test dari JUnit5 untuk menandai method sebagai unit test
+import static org.junit.jupiter.api.Assertions.*;//mengimport semua method assertion dari JUnit5
+import com.sdl.latihan.*;//mengimpor kemampuan dari kelas latihan
 
 /**
  *
  * @author puspa
  */
-public class MyItemLarikTest {
+public class MyItemLarikTest {//inisialisasi class MyItemLarikTest
     
-    public MyItemLarikTest() {
-    }
+    public MyItemLarikTest() {//constructor default
+    }//tutup kutung kurawal constructor
     
-    @BeforeEach
-    public void setUp() {
-    }
+    @BeforeEach//Menandai method setUp agar dijalankan otomatis sebelum setiap method test dieksekusi
+    public void setUp() {//deklarasi method setUp()
+    }//tutup kurung kurawal method
     
-    @Test
-    public void test1(){
+    @Test//method untuk mengetes program
+    public void test1(){//deklarasi method test1
         // ini pengujian fungsi append
         // buat larik
         MyItemLarik test = new MyItemLarik(5);
@@ -44,10 +45,10 @@ public class MyItemLarikTest {
         MyItem[] testLarik = test.getData();
         assertEquals("Farmasi",testLarik[4].getItem());
         assertEquals("Teknik Mesin",testLarik[3].getItem());
-    }
+    }//tutup kurung kurawal method
     
     @Test
-    public void test2(){
+    public void test2(){//method untuk mengetes program
         // ini pengujian fungsi ukuran data
         // buat larik
         MyItemLarik test = new MyItemLarik(5);
@@ -78,10 +79,10 @@ public class MyItemLarikTest {
         test1.append(item30, 2);
         // ambil data Size
         assertEquals(3,test1.getDataSize());
-    }
+    }//tutup kurung kurawal method
     
-    @Test
-    public void test3(){
+    @Test//method untuk mengetes program
+    public void test3(){//method untuk mengetes program
         // ini pengujian fungsi pencarian/searching
         // buat larik
         MyItemLarik test = new MyItemLarik(5);
@@ -112,10 +113,10 @@ public class MyItemLarikTest {
         test1.append(item30, 2);
         // ambil data Size
         assertEquals(1,test1.itemSearch("Teknik Elektro"));
-    }
+    }//tutup kurung kurawal method
     
-    @Test
-    public void test4(){
+    @Test//method untuk mengetes program
+    public void test4(){//method untuk mengetes program
         // ini pengujian fungsi sorting
         // buat larik
         MyItemLarik test = new MyItemLarik(5);
@@ -132,7 +133,7 @@ public class MyItemLarikTest {
         test.append(item4, 3);
         test.append(item5, 4);
         // ambil data Size
-        test.itemSort(0);
+        test.itemSort(0);//sortir nama matkul
         MyItem[] testLarik = test.getData();
         assertEquals("Farmasi",testLarik[0].getItem());
         
@@ -147,9 +148,9 @@ public class MyItemLarikTest {
         test1.append(item20, 1);
         test1.append(item30, 0);
         // ambil data Size
-        test1.itemSort(1);
+        test1.itemSort(1);//sortir angka
         MyItem[] testLarik1 = test1.getData();
         assertEquals("Informatika",testLarik1[2].getItem());
         
-    }
-}
+    }//tutup kurung kurawal method
+}//tutup kurung kurawal class MyItemLarikTest

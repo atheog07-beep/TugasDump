@@ -132,7 +132,12 @@ public class MyItemLarik {
 
         return arrBaru;
     }
-    
+    /**
+     * Method untuk pertukaran data
+     * @param data
+     * @param indeks_a
+     * @param indeks_b 
+     */
     public void getChangeData(MyItem[] data, int indeks_a, int indeks_b){
         MyItem temp = data[indeks_a];
         data[indeks_a] = data[indeks_b];

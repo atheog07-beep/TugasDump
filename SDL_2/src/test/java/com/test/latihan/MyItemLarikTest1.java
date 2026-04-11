@@ -3,29 +3,30 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.test.latihan;
+package com.test.latihan;//nama pckage
 
-import com.sdl.latihan.MyItem;
-import com.sdl.latihan.MyItemLarik;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;//mengimpor annotation @BeforeEach dari JUnit5
+import org.junit.jupiter.api.Test;//Mengimpor annotation @Test dari JUnit5 untuk menandai method sebagai unit test
+import static org.junit.jupiter.api.Assertions.*;//mengimport semua method assertion dari JUnit5
+import com.sdl.latihan.*;//mengimpor kemampuan dari kelas latihan
 
 /**
  *
  * @author puspa
  */
-public class MyItemLarikTest1 {
+public class MyItemLarikTest1 {//inisialisasi class MyItemLarikTest1
     
-    public MyItemLarikTest1() {
-    }
+    public MyItemLarikTest1() {//constructor default
+    }//tutup kurung kurawal constructor
     
-    @BeforeEach
-    public void setUp() {
-    }
+     
+    @BeforeEach//Menandai method setUp agar dijalankan otomatis sebelum setiap method test dieksekusi
+    public void setUp() {//deklarasi method setUp()
+    }//tutup kurung kurawal method
     
-    @Test
-    public void test1(){
+    @Test//method untuk mengetes program
+    public void test1(){//deklarasi method test1
         // ini pengujian fungsi append
         // buat larik
         MyItemLarik test = new MyItemLarik(5);
@@ -43,9 +44,10 @@ public class MyItemLarikTest1 {
         test.append(item5, 4);
         // buat data jumlahan pada item yang sama
         MyItemLarik testSum = test.getItemSum();
-        testSum.itemSort(1);
+        testSum.itemSort(1);//sortir angka
+        //ambil data
         assertEquals("Sarimi",testSum.getData()[0].getItem());
         assertEquals("Indomie",testSum.getData()[2].getItem());
         assertEquals(350,testSum.getData()[2].getNumbers());
-    }
-}
+    }//tutup kruung kurawal method
+}//tutup kurung kurawal class MyItemLarikTest1
