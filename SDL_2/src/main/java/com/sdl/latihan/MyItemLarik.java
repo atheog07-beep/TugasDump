@@ -144,4 +144,37 @@ public class MyItemLarik {
         data[indeks_b] = temp;
 
     }
+    /**
+     * Fungsi untuk menghitung jumlahan dari atribut numbers pada item yang sama (berparameter)
+     * @param data
+     * @return 
+     */
+     public MyItemLarik getItemSum2(MyItem[] data){
+        MyItemLarik testSum = new MyItemLarik(data.length);
+        int idx = 0;
+        for (int i = 0; i < data.length; i++) {
+            String nama = data[i].getItem();
+            int num = data[i].getNumbers();
+
+            boolean ketemu = false;
+            for (int j = 0; j < idx; j++) {
+                if (testSum.getData()[j].getItem().equals(nama)) {
+                    testSum.getData()[j].setNumbers(testSum.getData()[j].getNumbers() + num);
+                    ketemu = true;
+                    break;
+                }
+            }
+            if (!ketemu) {
+                testSum.getData()[idx] = new MyItem(nama, num);
+                idx++;
+            }
+            
+        }
+        MyItemLarik arrBaru = new MyItemLarik(idx);
+        for (int i = 0; i < idx; i++) {
+            arrBaru.getData()[i] = testSum.getData()[i];
+        }
+
+        return arrBaru;
+    }
 }
