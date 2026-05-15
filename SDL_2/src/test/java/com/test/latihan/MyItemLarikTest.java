@@ -148,7 +148,7 @@ public class MyItemLarikTest {//inisialisasi class MyItemLarikTest
         test1.append(item20, 1);
         test1.append(item30, 0);
         // ambil data Size
-        test1.itemSort(1);//sortir angka
+        test1.itemSort(1);
         MyItem[] testLarik1 = test1.getData();
         assertEquals("Informatika",testLarik1[2].getItem());
         
