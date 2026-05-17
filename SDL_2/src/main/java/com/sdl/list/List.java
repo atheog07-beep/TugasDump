@@ -102,12 +102,14 @@ public class List{//inisialisasi class List
      * @return 
      */
     public ListNode deleteFirst(){
+   
     if (!isEmpty()) {
         if (first == last) {
             ListNode node = first;
             first = null;
             last = null;
             return node;
+            
         } else {
             ListNode node = first;
             first = first.getNext();
@@ -115,6 +117,8 @@ public class List{//inisialisasi class List
             }
         }
         return null;
+    
+   
     }
     
     /**
