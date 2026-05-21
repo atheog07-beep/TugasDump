@@ -63,8 +63,8 @@ public class ListTransaksi {//inisialisasi class ListTransaksi
             first = node;
             last = node;
         } else {
-            node.setNext(first);
-            first = node;
+            last.setNext(node);
+            last = node;
         }
     }
     /**
@@ -86,6 +86,7 @@ public class ListTransaksi {//inisialisasi class ListTransaksi
         }
         return null;
     }
+    
     /**
      * method isEmpty untuk mengecek apakah list kosong
      * @return 
@@ -96,6 +97,39 @@ public class ListTransaksi {//inisialisasi class ListTransaksi
         else
             return false;
     }
+    
+    /**
+     * menghitung jumlah angka unik (sama)
+     * @return 
+     */
+    public ListTransaksi getSumOfNumbersOfDistinctData() {
+        ListTransaksi hasil = new ListTransaksi();
+        hasil.setListBarang(listBarang);
+        TransaksiNode bantu = first;
+        
+        while(bantu != null) {
+            String kode = bantu.getData().getKode();
+            int jumlah = bantu.getData().getJumlah();
+            TransaksiNode cari = hasil.getFirst();
+            boolean ketemu = false;
+            
+            while(cari != null) {
+                if (cari.getData().getKode().equals(kode)) {
+                    cari.getData().setJumlah(cari.getData().getJumlah() + jumlah);
+                    ketemu = true;
+                    break;
+                }
+                cari = cari.getNext();
+            }
+            if (!ketemu) {
+                Transaksi TransaksiBaru = new Transaksi(kode, jumlah);
+                TransaksiNode NodeBaru = new TransaksiNode(TransaksiBaru, null);
+                hasil.add(NodeBaru);
+            }
+            bantu = bantu.getNext();
+        }
+        return hasil;
+    }
     /**
      * method untuk menghitung total transaksi
      * jika kode transaksi = kode barang
@@ -104,18 +138,17 @@ public class ListTransaksi {//inisialisasi class ListTransaksi
      */
     public int getTotalTransaksi() {
         int total = 0;
-        TransaksiNode transaksi = first;
-        while (transaksi != null) {
+        TransaksiNode transaksi = first;       
+        while (transaksi != null) {     
             BarangNode temp = listBarang.getFirst();
-            while(temp !=null) {
-                if(temp.getData().getKode().equals(transaksi.getData().getKode())) {
-                total += temp.getData().getHargaSatuan() * transaksi.getData().getJumlah();
-                break;
+            while (temp != null) {            
+                if (temp.getData().getKode().equals(transaksi.getData().getKode())) {
+                    total += temp.getData().getHargaSatuan() * transaksi.getData().getJumlah();
+                    break;
                 }
                 temp = temp.getNext();
             }
-            transaksi = transaksi.getNext();
-            
+            transaksi = transaksi.getNext();    
         }
         return total;
     }

@@ -1,10 +1,10 @@
-
-package com.sdl.Penjualan;//nmaa package
+ package com.sdl.Penjualan;//nmaa package
 
 public class Barang {//inisialisasi class Barang
     private String kode;//attribut kode
     private String nama;//attribut nama
     private int hargaSatuan;//attribut hargaSatuam
+    
     /**
      * constructor Barang
      * @param kode
@@ -16,6 +16,7 @@ public class Barang {//inisialisasi class Barang
         this.nama = nama;
         this.hargaSatuan = hargaSatuan;
     }
+    
     /**
      * getter Kode
      * @return 
@@ -23,13 +24,15 @@ public class Barang {//inisialisasi class Barang
     public String getKode() {
         return kode;
     }
-/**
- * setter Kode
- * @param kode 
- */
+    
+    /**
+     * setter Kode
+     * @param kode 
+     */
     public void setKode(String kode) {
         this.kode = kode;
     }
+    
     /**
      * getter Nama
      * @return 

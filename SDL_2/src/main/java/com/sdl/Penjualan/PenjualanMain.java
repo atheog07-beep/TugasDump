@@ -1,26 +1,53 @@
-
 package com.sdl.Penjualan;//nama package
-
 public class PenjualanMain {//inisialisasi class PenjualanMain
     public static void main(String[] args) {//titik awal atau entry program
-        ListTransaksi listTransaksi = new ListTransaksi();//buat objek ListTransaksi
-        listTransaksi.getListBarang().add(new BarangNode(new Barang("1","Aqua 550ml", 3000), null));//mengambil listBarang dari listTransaksi, lalu menambahkan 2 node barang
-        listTransaksi.getListBarang().add(new BarangNode(new Barang("2", "Teh pucuk 550 ml", 5000), null));//mengambil listBarang dari listTransaksi, lalu menambahkan 2 node barang
+        ListTransaksi listTransaksi = new ListTransaksi();
         
-        listTransaksi.getListBarang().cetakData();//cetal tabel barang
-        //tambahkan 4 data transaksi ke listTransaksi
-        listTransaksi.add(new TransaksiNode(new Transaksi("1", 3), null));//kode barang + jumlah beli
-        listTransaksi.add(new TransaksiNode(new Transaksi("2", 6), null));
-        listTransaksi.add(new TransaksiNode(new Transaksi("1", 7), null));
-        listTransaksi.add(new TransaksiNode(new Transaksi("2", 18), null));
+        //buat list barang dan transaksi
+        //disini, dibuat duplikat item 1 dan 2
+        Barang b1 = new Barang("1", "Aqua 550ml", 3000);
+        BarangNode bn1 = new BarangNode(b1, null);
+        listTransaksi.getListBarang().add(bn1);
+        
+        Transaksi t1 = new Transaksi("1", 10);
+        TransaksiNode tn1 = new TransaksiNode(t1, null);
+        listTransaksi.add(tn1);
+        
+        Barang b2 = new Barang("2", "Teh pucuk 550 ml", 5000);
+        BarangNode bn2 = new BarangNode(b2, null);
+        listTransaksi.getListBarang().add(bn2);
+        
+        Transaksi t2 = new Transaksi("2", 5);
+        TransaksiNode tn2 = new TransaksiNode(t2, null);
+        listTransaksi.add(tn2);
+        
+        Barang b3 = new Barang("1", "Aqua 550ml", 3000);
+        BarangNode bn3 = new BarangNode(b3, null);
+        listTransaksi.getListBarang().add(bn3);
+        
+        Transaksi t3 = new Transaksi("1", 20);
+        TransaksiNode tn3 = new TransaksiNode(t3, null);
+        listTransaksi.add(tn3);
+        
+        Barang b4 = new Barang("2", "Teh pucuk 550 ml", 3000);
+        BarangNode bn4 = new BarangNode(b4, null);
+        listTransaksi.getListBarang().add(bn4);
+        
+        Transaksi t4 = new Transaksi("2", 15);
+        TransaksiNode tn4 = new TransaksiNode(t4, null);
+        listTransaksi.add(tn4);
+        
+        
+        
+        ListTransaksi hasil = listTransaksi.getSumOfNumbersOfDistinctData();//hitung jumlah barang unik (yang sama)
         
         //cetak tabel transaksi barang
         System.out.println("============== Tabel Transaksi Barang ==============");
         System.out.printf("%-12s %-20s %-18s %-10s %s%n",
             "Kode Barang", "Nama Barang", "Harga Satuan", "Jumlah", "Subtotal");
         System.out.println("-----------------------------------------------------------------------");
- 
-        TransaksiNode transaksi = listTransaksi.getFirst();//ambul node pertama dalam list
+        
+        TransaksiNode transaksi = hasil.getFirst();//ambul node pertama dalam list yang sudah di update
         while (transaksi != null) {//loop utama transaksi
             BarangNode barang = listTransaksi.getListBarang().getFirst();//cari dari node pertama barang
             while (barang != null) {//inner loop (cari semua node barang)

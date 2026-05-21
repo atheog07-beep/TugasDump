@@ -54,8 +54,8 @@ public class ListBarang {//inisialisasi class ListBarang
             first = node;
             last = node;
         } else {
-            node.setNext(first);
-            first = node;
+            last.setNext(node);
+            last = node;
         }
     }
     /**
