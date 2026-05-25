@@ -2,13 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.sdl.Penjualan.KRS;
+package com.sdl.Penjualan.KRS;//nama package
 
 /**
  *
  * @author ath07
  */
-public class KRSnode<T> {
+public class KRSnode<T> {//inisialisasi class generic KRSnode
       private T data;//attribut data bertipe T
     private KRSnode<T> next;//attribut next bertipe GenericNode            
 
@@ -36,4 +36,4 @@ public class KRSnode<T> {
     public T getData() {
         return data;
     }
-}
+}//tutup kurung kurawal class

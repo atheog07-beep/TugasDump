@@ -2,13 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.sdl.Penjualan.KRS;
+package com.sdl.Penjualan.KRS;//nama package
 
 /**
  *
  * @author ath07
  */
-public class Siswa {
+public class Siswa {//inisialisasi class Siswa
       private int nomor;//attribut nomor bertipe int
     private String nama;//attribut nama bertipe String
 
@@ -52,9 +52,6 @@ public class Siswa {
         this.nama = nama;
     }
 
-    @Override
-    public String toString() {
-        return "nomor=" + nomor + ", nama=" + nama;
-    }
+
     
-}
+}//tutup kurung kurawal class

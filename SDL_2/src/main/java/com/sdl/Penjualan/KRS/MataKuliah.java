@@ -1,34 +1,45 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-package com.sdl.Penjualan.KRS;
 
-/**
- *
- * @author ath07
- */
-public class MataKuliah {
-    private String ID;
-    private String nama;
+package com.sdl.Penjualan.KRS;//nama package
 
+public class MataKuliah {//inisialisasi class MataKuliah
+    private String ID;//attribut ID beripe String
+    private String nama;//attribut nama bertipe String
+    
+    /**
+     * constrcutor berparameter ID, nama
+     * @param ID
+     * @param nama 
+     */
     public MataKuliah(String ID, String nama) {
         this.ID = ID;
         this.nama = nama;
     }
-
+    /**
+     * getter ID
+     * @return 
+     */
     public String getID() {
         return ID;
     }
-
+    /**
+     * setter ID
+     * @param ID 
+     */
     public void setID(String ID) {
         this.ID = ID;
     }
-
+    
+    /**
+     * getter nama
+     * @return 
+     */
     public String getNama() {
         return nama;
     }
-
+    /**
+     * setter nama
+     * @param nama 
+     */
     public void setNama(String nama) {
         this.nama = nama;
     }

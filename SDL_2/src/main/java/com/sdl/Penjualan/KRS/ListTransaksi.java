@@ -1,11 +1,7 @@
 
-package com.sdl.Penjualan.KRS;
+package com.sdl.Penjualan.KRS;//nama package
 
-/**
- *
- * @author puspa
- */
-public class ListTransaksi<T> {
+public class ListTransaksi<T> {//inisialisasi class generic ListTransaksi
       private  KRSnode<T> first;//node pertama dari linked list
     private  KRSnode<T> last;//node terakhir dari linked list
     
@@ -14,15 +10,20 @@ public class ListTransaksi<T> {
         this.first=null;
         this.last=null;
     }
-
+    /**
+    * getter first
+    * @return 
+    */
     public KRSnode<T> getFirst() {
         return first;
     }
-
+    /**
+     * setter first
+     * @param first 
+     */
     public void setFirst(KRSnode<T> first) {
         this.first = first;
     }
-
     
     /**
      * method isEmpty() untuk mengeecek apakah list kosong
@@ -149,4 +150,4 @@ public class ListTransaksi<T> {
          }
          return hasil;
      }
-}
+}//tutup kurung kurawal class
