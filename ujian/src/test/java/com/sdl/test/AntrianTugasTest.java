@@ -7,6 +7,7 @@ package com.sdl.test;
 
 import com.sdl.ujian.AntrianTugas;
 import com.sdl.ujian.Tugas;
+import com.sdl.ujian.TugasNode;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -76,6 +77,7 @@ public class AntrianTugasTest {
         int status = tugas.getStatus();
         assertEquals(2,status);
     }
+  
     
     @Test
     public void test5(){
@@ -90,16 +92,16 @@ public class AntrianTugasTest {
         antrian.updateStatusTugas(1,"T1",2);
         TugasNode node = antrian.getFirst();
         Tugas tugas = node.getData();
-        int status = node.getStatus();
+        int status = node.getData().getStatus();
         assertEquals(2,status);
         
         AntrianTugas antrian1 = antrian.cariAntrian();
         TugasNode node1 = antrian1.getFirst();
         Tugas tugas1 = node1.getData();
-        int status = tugas1.getStatus();
-        int noAntrian = tugas1.getNoAntrian();
-        assertEquals(0,status);
-        assertEquals(2,noAntrian);
+        int status1 = tugas1.getStatus();
+        int noAntrian1 = tugas1.getNoAntian();
+        assertEquals(0,status1);
+        assertEquals(2,noAntrian1);
     }
     
     @Test
@@ -112,18 +114,20 @@ public class AntrianTugasTest {
         int noAntrian = antrian.getNoAntrianTerakhir();
         assertEquals(3,noAntrian);
         
+       
         antrian.updateStatusTugas(1,"T1",2);
         TugasNode node = antrian.getFirst();
         Tugas tugas = node.getData();
-        int status = node.getStatus();
+        int status = node.getData().getStatus();
         assertEquals(2,status);
         
         AntrianTugas antrian1 = antrian.cariAntrian();
         TugasNode node1 = antrian1.getLast();
         Tugas tugas1 = node1.getData();
-        int status = tugas1.getStatus();
-        int noAntrian = tugas1.getNoAntrian();
-        assertEquals(0,status);
-        assertEquals(3,noAntrian);
+        int status1 = tugas1.getStatus();
+        int noAntrian1 = tugas1.getNoAntian();
+        assertEquals(0,status1);
+        assertEquals(3,noAntrian1);
     }
+
 }

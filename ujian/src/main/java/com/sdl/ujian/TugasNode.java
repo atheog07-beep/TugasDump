@@ -10,5 +10,34 @@ package com.sdl.ujian;
  * @author puspa
  */
 public class TugasNode {
+    private Tugas data;
+    private TugasNode next;
+    
+    public TugasNode(Tugas data) {
+    this.data = data;
+    this.next = null;
+    
+    }
+    
+    public TugasNode(Tugas data, TugasNode next) {
+        this.data = data;
+        this.next = next;
+    }
+
+    public Tugas getData() {
+        return data;
+    }
+
+    public void setData(Tugas data) {
+        this.data = data;
+    }
+
+    public TugasNode getNext() {
+        return next;
+    }
+
+    public void setNext(TugasNode next) {
+        this.next = next;
+    }
     
 }
