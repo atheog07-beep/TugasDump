@@ -1,53 +1,68 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-package com.sdl.ujian;
 
-/**
- *
- * @author puspa
- */
-public class AntrianTugas {
-    private TugasNode first;
-    private TugasNode last;
-    private int noAntrianTerakhir;
+package com.sdl.ujian;//nama package
 
+public class AntrianTugas {//inisialisasi class AntrianTugas
+    private TugasNode first;//attribut first bertipe TugasNode
+    private TugasNode last;//attribut last bertipe TugasNode
+    private int noAntrianTerakhir;//attribut noAntianTerakhir bertipe int
+    /**
+     * constructor default
+     */
     public AntrianTugas() {
         first = null;
         last = null;
         noAntrianTerakhir = 0;
     }
-    
+    /**
+     * constructor berparameter first, last, noAntrianAkhir
+     * @param first
+     * @param last
+     * @param noAntrianAkhir 
+     */
     public AntrianTugas(TugasNode first, TugasNode last, int noAntrianAkhir) {
         this.first = first;
         this.last = last;
         this.noAntrianTerakhir = noAntrianAkhir;
     }
-
+    /**
+     * getter first
+     * @return 
+     */
     public TugasNode getFirst() {
         return first;
     }
-
+    /**
+     * setter first
+     * @param first 
+     */
     public void setFirst(TugasNode first) {
         this.first = first;
     }
-
+    /**
+     * getter last
+     * @return 
+     */
     public TugasNode getLast() {
         return last;
     }
-
+    /**
+     * setter last
+     * @param last 
+     */
     public void setLast(TugasNode last) {
         this.last = last;
     }
-
-    
-
+    /**
+     * setter noAntrianAkhir
+     * @param noAntrianAkhir 
+     */
     public void setNoAntrianAkhir(int noAntrianAkhir) {
         this.noAntrianTerakhir = noAntrianAkhir;
     }
-            
+    /**
+     * method addLast untuk menambah node di akhir list
+     * @param tugas 
+     */        
     public void addLast(TugasNode tugas) {
        if (isEmpty()){
             first = tugas;
@@ -57,7 +72,9 @@ public class AntrianTugas {
             last = tugas;
         }
     }
-    
+    /**
+     * method untuk membuat antrian baru
+     */
     public void buatAntrianBaru() {
         noAntrianTerakhir++;                             
         Tugas tgs  = new Tugas(noAntrianTerakhir, 0);
@@ -69,10 +86,14 @@ public class AntrianTugas {
         } else {
             last.setNext(node);
             last = node;
-        }
-
-        
+        }   
     }
+    /**
+     * method untuk meng-update status tugas
+     * @param noAntrian
+     * @param kodePetugas
+     * @param statusBaru 
+     */
     public void updateStatusTugas(int noAntrian, String kodePetugas, int statusBaru) {
         TugasNode temp = first;
         while (temp != null) {
@@ -85,6 +106,10 @@ public class AntrianTugas {
             temp = temp.getNext();
         }
     }
+    /**
+     * method untuk mencari antrian
+     * @return 
+     */
     public AntrianTugas cariAntrian() {
         AntrianTugas hasil = new AntrianTugas();
         TugasNode bantu = first;
@@ -101,7 +126,10 @@ public class AntrianTugas {
         }
         return hasil;
     }
-
+    /**
+     * getter noAntrianTerakhir
+     * @return 
+     */
     public int getNoAntrianTerakhir() {
         if (last == null) {
             return 0;
@@ -110,14 +138,17 @@ public class AntrianTugas {
         }
         
     }
-    
+    /**
+     * helper cek apakah list kosong
+     * @return 
+     */
     public boolean isEmpty() {
         if ((this.first == null) && (this.last == null))
             return true;
         else
             return false;
     }
-}
+}//tutup kurung kurawal class AntrianTugas
 
 
 

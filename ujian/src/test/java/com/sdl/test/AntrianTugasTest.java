@@ -1,51 +1,46 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-package com.sdl.test;
 
-import com.sdl.ujian.AntrianTugas;
-import com.sdl.ujian.Tugas;
-import com.sdl.ujian.TugasNode;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+package com.sdl.test;//nama package
 
-/**
- *
- * @author puspa
- */
-public class AntrianTugasTest {
+import com.sdl.ujian.AntrianTugas;//import class AntrianTugas
+import com.sdl.ujian.Tugas;//import class Tugas
+import com.sdl.ujian.TugasNode;//import class TugasNode
+import org.junit.jupiter.api.BeforeEach;//mengimpor annotation @BeforeEach dari JUnit5
+import org.junit.jupiter.api.Test;//Mengimpor annotation @Test dari JUnit5 untuk menandai method sebagai unit test
+import static org.junit.jupiter.api.Assertions.*;//mengimport semua method assertion dari JUnit5
+
+public class AntrianTugasTest {//inisialisasi class AntrianTugasTest
     
-    public AntrianTugasTest() {
+    public AntrianTugasTest() {//constructor default
     }
     
-    @BeforeEach
-    public void setUp() {
-    }
+    @BeforeEach//Menandai method setUp agar dijalankan otomatis sebelum setiap method test dieksekusi
+    public void setUp() {//deklarasi method setUp()
+    }//tutup kurung kurawal method
     
-    @Test
-    public void test1(){
+    @Test//method untuk mengetes program
+    public void test1(){//method test1
+        //buat antrian baru, dan masukan antrian
         AntrianTugas antrian = new AntrianTugas();
         antrian.buatAntrianBaru();
-        int noAntrian = antrian.getNoAntrianTerakhir();
-        assertEquals(1,noAntrian);
-    }
+       
+        int noAntrian = antrian.getNoAntrianTerakhir();//ambil antrian terakhir
+        assertEquals(1,noAntrian);//verifikasi apakah antrian terakhir = 1
+    }//tutup kurung kurawal method
     
-    @Test
-    public void test2(){
+    @Test//method untuk mengetes program
+    public void test2(){//method test2
+        //buat antrian baru, dan masukan antrian
         AntrianTugas antrian = new AntrianTugas();
         antrian.buatAntrianBaru();
         antrian.buatAntrianBaru();
         antrian.buatAntrianBaru();
         
-        int noAntrian = antrian.getNoAntrianTerakhir();
-        assertEquals(3,noAntrian);
-    }
+        int noAntrian = antrian.getNoAntrianTerakhir();//ambil antrian terakhir
+        assertEquals(3,noAntrian);//verifikasi apakah antrian terakhir = 3
+    }//tutup kurung kurawal method
     
-    @Test
-    public void test3(){
+    @Test//method untuk mengetes program
+    public void test3(){//method test3
         AntrianTugas antrian = new AntrianTugas();
         antrian.buatAntrianBaru();
         antrian.buatAntrianBaru();
@@ -59,10 +54,10 @@ public class AntrianTugasTest {
         Tugas tugas = node.getData();
         int status = tugas.getStatus();
         assertEquals(1,status);
-    }
+    }//tutup kurung kurawal method
     
-    @Test
-    public void test4(){
+    @Test//method untuk mengetes program
+    public void test4(){//method test4
         AntrianTugas antrian = new AntrianTugas();
         antrian.buatAntrianBaru();
         antrian.buatAntrianBaru();
@@ -76,11 +71,11 @@ public class AntrianTugasTest {
         Tugas tugas = node.getData();
         int status = tugas.getStatus();
         assertEquals(2,status);
-    }
+    }//tutup kurung kurawal method
   
     
-    @Test
-    public void test5(){
+    @Test//method untuk mengetes program
+    public void test5(){//method test5
         AntrianTugas antrian = new AntrianTugas();
         antrian.buatAntrianBaru();
         antrian.buatAntrianBaru();
@@ -102,10 +97,10 @@ public class AntrianTugasTest {
         int noAntrian1 = tugas1.getNoAntian();
         assertEquals(0,status1);
         assertEquals(2,noAntrian1);
-    }
+    }//tutup kurung kurawal method
     
-    @Test
-    public void test6(){
+    @Test//method untuk mengetes program
+    public void test6(){//method test6
         AntrianTugas antrian = new AntrianTugas();
         antrian.buatAntrianBaru();
         antrian.buatAntrianBaru();
@@ -128,6 +123,6 @@ public class AntrianTugasTest {
         int noAntrian1 = tugas1.getNoAntian();
         assertEquals(0,status1);
         assertEquals(3,noAntrian1);
-    }
+    }//tutup kurung kurawal method
 
-}
+}//tutup kurung kurawal class AntrianTugasTest
