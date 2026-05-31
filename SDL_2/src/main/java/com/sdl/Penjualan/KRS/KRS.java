@@ -46,5 +46,13 @@ public class KRS {//inisialisasi class KRS
     public void setIdMatkul(String idMatkul) {
         this.idMatkul = idMatkul;
     }
+    /**
+    * tostring untuk output
+    */
+    @Override
+    public String toString() {
+        return noSiswa + ":" + idMatkul;
+    }
+
     
 }//tutup kurung kurawal class
