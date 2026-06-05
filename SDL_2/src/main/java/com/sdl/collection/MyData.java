@@ -1,14 +1,8 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package com.sdl.collection;//nama package
 import java.util.ArrayList;//import library ArrayList
 import com.sdl.latihan.MyItem;//iport class MyItem
-/**
- *
- * @author Ath07 & puspa
- */
+
 public class MyData implements Comparable<MyData>{//inisialisasi class MyData, implements interface Comparable
     private int nomor;//attribut nomor
 
